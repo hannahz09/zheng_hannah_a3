@@ -4,22 +4,54 @@
     <meta charset="UTF-8">
     <title>Hannah's Lawn</title>
     <!-- Created by Hannah Zheng -->
-
-    <!-- These are the embed codes for the two google fonts in our document, we will learn about google fonts next week -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
-
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:ital,wght@0,100..900;1,100..900&family=Ledger&display=swap" rel="stylesheet">
-
     <style>
       body {
-        background-image: url("zheng_hannah_a3/home_background.png");
+        background-image: url("home_bg.png");
       }
+      
+      @font-face {
+        font-family: houseofterror;
+        src: url(houseofterror.ttf);
+      }
+      
+      @font-face {
+        font-family: burbank;
+        src: url(burbank.ttf);
+      }
+      
+      .title {
+        font-family: houseofterror, Helvetica;
+        color: #F7F8D5;
+        opacity: 90%;
+      }
+      
+      .hannahlawn {
+        position: absolute;
+        left: 483px;
+        top: -5;
+        font-size: 90;
+      }
+      
+      #speaker {
+        position: absolute;
+        width: 200;
+        left: 323;
+        top: 359;
+      }
+      
+      #primalsunflower {
+        position: absolute;
+        width: 200;
+        left: 323;
+        top: 359;
+      }
+      
     </style>
   </head>
   <body>
+    <h1 class="title hannahlawn">
+      Hannah's Lawn
+    </h1>
+    <img id="speaker" src="speaker.webp" alt="description of image">
   </body>
 </html>
