@@ -6,52 +6,182 @@
     <!-- Created by Hannah Zheng -->
     <style>
       body {
+        width: 1440px;
+        height: 1024px;
         background-image: url("home_bg.png");
+        background-repeat: no-repeat;
+        position: relative;
       }
-      
+
       @font-face {
         font-family: houseofterror;
         src: url(houseofterror.ttf);
       }
-      
+
       @font-face {
         font-family: burbank;
         src: url(burbank.ttf);
       }
-      
+
       .title {
         font-family: houseofterror, Helvetica;
         color: #F7F8D5;
         opacity: 90%;
+        white-space: nowrap;
       }
-      
+
       .hannahlawn {
         position: absolute;
         left: 483px;
-        top: -5;
-        font-size: 90;
+        top: -5px;
+        font-size: 90px;
       }
-      
+
+      .favplants {
+        position: absolute;
+        left: 189px;
+        top: 20px;
+        font-size: 30px;
+      }
+
+      .favthemes {
+        position: absolute;
+        left: 180px;
+        top: 104px;
+        font-size: 30px;
+      }
+
+      .strategies {
+        position: absolute;
+        left: 1092px;
+        top: 20px;
+        font-size: 30px;
+      }
+
+      .credentials {
+        position: absolute;
+        left: 1086px;
+        top: 104px;
+        font-size: 30px;
+      }
+
+      #clicklabel {
+        position: absolute;
+        font-family: houseofterror, Helvetica;
+        color: black;
+        opacity: 70%;
+        font-size: 2em;
+        white-space: nowrap;
+        left: 430px;
+        top: 270px;
+      }
+
       #speaker {
         position: absolute;
-        width: 200;
-        left: 323;
-        top: 359;
+        width: 175px;
+        left: 341px;
+        top: 359px;
+        background: transparent;
+        border: none;
+        padding: 0px;
       }
-      
-      #primalsunflower {
+
+      #speaker img {
+        width: 175px;
+      }
+
+      #sunflower1 {
         position: absolute;
-        width: 200;
-        left: 323;
-        top: 359;
+        width: 95px;
+        left: 223px;
+        top: 656px;
       }
-      
+
+      #sunflower2 {
+        position: absolute;
+        width: 95px;
+        left: 323px;
+        top: 784px;
+      }
+
+      #bonkchoy {
+        position: absolute;
+        width: 145px;
+        left: 635px;
+        top: 515px;
+      }
+
+      #primalwallnut {
+        position: absolute;
+        width: 85px;
+        left: 769px;
+        top: 524px;
+      }
+
+      #conehead {
+        position: absolute;
+        width: 95px;
+        left: 1077px;
+        top: 326px;
+      }
+
+      #zombie {
+        position: absolute;
+        width: 95px;
+        left: 956px;
+        top: 745px;
+      }
+
+      #potatomine {
+        position: absolute;
+        width: 125px;
+        left: 854px;
+        top: 824px;
+      }
     </style>
   </head>
   <body>
     <h1 class="title hannahlawn">
       Hannah's Lawn
     </h1>
-    <img id="speaker" src="speaker.webp" alt="description of image">
+    <h2 class="title favplants">
+      Favourite Plants
+    </h2>
+    <h2 class="title favthemes">
+      Favourite Themes
+    </h2>
+    <h2 class="title strategies">
+      Strategies
+    </h2>
+    <h2 class="title credentials">
+      Credentials
+    </h2>
+    <h2 id="clicklabel">
+      Hover over the plants to see what they can do!
+    </h2>
+
+    <button id="speaker" onclick="toggleMusic()" aria-label="Play / Pause music">
+      <img src="speaker.webp" alt="peashooter as a DJ with speakers" title="Play / Pause Music">
+    </button>
+    <audio id="backgroundMusic" src="grasswalk.mp3" loop></audio>
+
+    <img id="sunflower1" src="primal_sunflower.webp" alt="PVZ2 primal sunflower" title="Check Out Fav Plants!">
+    <img id="sunflower2" src="primal_sunflower.webp" alt="PVZ2 primal sunflower" title="Check Out Fav Plants!">
+    <img id="primalwallnut" src="primal_wallnut.webp" alt="PVZ2 primal wallnut" title="Check Out Strategies!">
+    <img id="bonkchoy" src="bonk_choy.webp" alt="PVZ2 bonk choy" title="Check Out Strategies!">
+    <img id="conehead" src="conehead_zombie.webp" alt="PVZ conehead zombie" title="Check Out Credentials!">
+    <img id="zombie" src="zombie.png" alt="PVZ classic zombie" title="Check Out Credentials!">
+    <img id="potatomine" src="potatomine.webp" alt="PVZ2 potato mine" title="Check Out Fav Plants!">
+    <script>
+      const music = document.getElementById("backgroundMusic");
+
+      function toggleMusic () {
+        if (music.paused) {
+          music.play();
+        } else {
+          music.pause();
+        }
+      }
+    </script>
   </body>
 </html>
