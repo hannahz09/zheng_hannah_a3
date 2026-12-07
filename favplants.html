@@ -8,7 +8,7 @@
       body {
         width: 1440px;
         height: 1024px;
-        background-image: url("home_bg.png");
+        background-image: url("plants_bg.png");
         background-repeat: no-repeat;
         position: relative;
         margin: 0px;
@@ -31,17 +31,17 @@
         opacity: 90%;
         white-space: nowrap;
       }
-      
+
       .title a {
         color: inherit;
         text-decoration: none;
       }
-      
+
       .title a:hover {
         color: #bbbd94;
         cursor: pointer;
       }
-      
+
       .hannahlawn {
         position: absolute;
         left: 483px;
@@ -88,67 +88,44 @@
         top: 270px;
       }
 
-      #speaker {
-        position: absolute;
-        width: 175px;
-        left: 341px;
-        top: 359px;
-        background: transparent;
-        border: none;
-        padding: 0px;
+      #plantGrid {
+        display: grid;
+        grid-template-columns: 25% 25% 25% 25%;
+        gap: 25px;
+      }
+      
+      #plantGrid img {
+        width: 240px;
+        cursor: pointer;
       }
 
-      #speaker img {
-        width: 175px;
+      #plantPanel {
+        display: none;
+      }
+      
+      #plantsPage {
+        position: absolute;
+        left: 161px;
+        top: 272px;
+      }
+      
+      #plantPhoto {
+        width: 200px;
       }
 
-      #sunflower1 {
-        position: absolute;
-        width: 95px;
-        left: 223px;
-        top: 656px;
+      #plantsPage.selected #plantGrid {
+        grid-template-columns: 25% 25%;
       }
 
-      #sunflower2 {
-        position: absolute;
-        width: 95px;
-        left: 323px;
-        top: 784px;
+      #plantsPage.selected #plantPanel {
+        display: block;
       }
 
-      #bonkchoy {
-        position: absolute;
-        width: 145px;
-        left: 635px;
-        top: 515px;
-      }
-
-      #primalwallnut {
-        position: absolute;
-        width: 85px;
-        left: 769px;
-        top: 524px;
-      }
-
-      #conehead {
-        position: absolute;
-        width: 95px;
-        left: 1077px;
-        top: 326px;
-      }
-
-      #zombie {
-        position: absolute;
-        width: 95px;
-        left: 956px;
-        top: 745px;
-      }
-
-      #potatomine {
-        position: absolute;
-        width: 125px;
-        left: 854px;
-        top: 824px;
+      #plantsPage.selected {
+        display: flex;
+        gap: 40px;
+        left: 161px;
+        top: 272px;
       }
     </style>
   </head>
@@ -168,6 +145,38 @@
     <h2 class="title credentials">
       Credentials
     </h2>
-    
+
+    <div id="plantsPage">
+
+      <div id="plantGrid">
+        <img src="bonkchoy_seed.webp" alt="PVZ Bonk Choy" onclick="showPlant('bonkchoy')">
+        <img src="bloomerang_seed.webp" alt="PVZ2 Primal Sunflower" onclick="showPlant('bloomerang')">
+      </div>
+
+      <div id="plantPanel">
+        <img id="plantPhoto" src="" alt="Selected Plant">
+        <p id="plantDescription"></p>
+      </div>
+
+    </div>
+
+    <script>
+      function showPlant (plant) {
+        document.getElementById("plantsPage").classList.add("selected");
+
+        if (plant === "bonkchoy") {
+          document.getElementById("plantPhoto").src = "bonk_choy.webp";
+          document.getElementById("plantDescription").innerText =
+            "Bonk Choy punches zombies that get too close!";
+        }
+
+        if (plant === "bloomerang") {
+          document.getElementById("plantPhoto").src = "bloomerang.webp";
+          document.getElementById("plantDescription").innerText =
+            "Sunflower produces sun to help you grow more plants!";
+        }
+      }
+    </script>
+
   </body>
 </html>
