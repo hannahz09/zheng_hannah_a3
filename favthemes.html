@@ -210,15 +210,17 @@
       the party started!
     </h2>
     
+    <!--Button tag was written using ChatGPT. This connects with the Javascript for the music to play on this page.-->
     <button id="stage" onclick="togglePlayer()">
       <img src="stage.png" alt="Open or close music player">
     </button>
     
     <div id="musicplayer">
-
+      <!--The logic of adding this particular <h2> and <p> tag was from ChatGPT so that the media player wouldn't show up empty first. It would have the first song's information up.-->
       <h2 id="song">Crazy Dave</h2>
       <p id="subtitle">PVZ</p>
-
+      
+      <!--The code for the next 3 buttons were written using ChatGPT. These tie in with the Javascript, and these buttons specifically show up on the media player to play/pause, fast forward to the next track, or return to the previous track.-->
       <button id="previousbutton" onclick="previousSong()">
         <img src="previousbutton.png" alt="Previous song">
       </button>
@@ -234,9 +236,10 @@
       <img id="albumcover" src="pvzalbum.png" alt="Album cover">
     </div>
     
+    <!--This audio tag was written using ChatGPT to set as the first audio on the media player.-->
     <audio id="music" src="crazydave.mp3"></audio>
     
-    <!--ChatGPT coded-->
+    <!--Javascript fully written using ChatGPT. This is the media player logic and the playlist of tracks available to loop through. Songs were individually added by me using a skeleton provided by ChatGPT.-->
     <script>
       const music = document.getElementById("music");
       
