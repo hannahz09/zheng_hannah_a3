@@ -178,6 +178,7 @@
     </style>
   </head>
   <body>
+    <audio src="grasswalk.mp3" controls></audio>
     <h1 class="title hannahlawn">
       <a href="index.html">Hannah's Lawn</a>
     </h1>
@@ -223,6 +224,29 @@
     <!--ChatGPT coded-->
     <script>
       const music = document.getElementById("music");
+      
+      const songs = [
+        {
+          title: "Crazy Dave",
+          subtitle: "PvZ",
+          audio: "crazydave.mp3",
+          cover: "pvzalbum.png"
+        },
+        {
+          title: "Grasswalk",
+          subtitle: "PvZ: Daytime",
+          audio: "grasswalk.mp3",
+          cover: "pvzalbum.png"
+        },
+        {
+          title: "Loonboon",
+          subtitle: "PvZ",
+          audio: "loonboon.mp3",
+          cover: "pvzalbum.png"
+        }
+      ];
+
+      let currentSong = 0;
 
       function togglePlayer() {
         let player = document.getElementById("musicplayer");
@@ -243,6 +267,38 @@
           document.getElementById("playIcon").src = "playbutton.png";
         }
       }
+      
+      function updateSong() {
+        music.src = songs[currentSong].audio;
+
+        document.getElementById("song").innerText = songs[currentSong].title;
+        document.getElementById("subtitle").innerText = songs[currentSong].subtitle;
+        document.getElementById("albumcover").src = songs[currentSong].cover;
+
+        music.play();
+        document.getElementById("playIcon").src = "pausebutton.png";
+      }
+      
+      function nextSong() {
+        currentSong++;
+
+        if (currentSong >= songs.length) {
+          currentSong = 0;
+        }
+
+        updateSong();
+      }
+      
+      function previousSong() {
+        currentSong--;
+
+        if (currentSong < 0) {
+          currentSong = songs.length - 1;
+        }
+
+        updateSong();
+      }
+      
     </script>
   </body>
 </html>
