@@ -8,7 +8,7 @@
       body {
         width: 1440px;
         height: 1024px;
-        background-image: url("home_bg.png");
+        background-image: url("home.png");
         background-repeat: no-repeat;
         position: relative;
         margin: 0px;
@@ -77,15 +77,15 @@
         font-size: 30px;
       }
 
-      #clicklabel {
+      #hoverlabel {
         position: absolute;
         font-family: houseofterror, Helvetica;
-        color: black;
-        opacity: 70%;
-        font-size: 2em;
+        color: #F7F8D5;
+        text-align: center;
+        font-size: 30px;
         white-space: nowrap;
-        left: 430px;
-        top: 270px;
+        left: 588px;
+        top: 205px;
       }
 
       #speaker {
@@ -168,8 +168,9 @@
     <h2 class="title credentials">
       <a href="credentials.html">Credentials</a>
     </h2>
-    <h2 id="clicklabel">
-      Hover over the plants to see what they can do!
+    <h2 id="hoverlabel">
+      Hover over the plants to<br>
+      see what they can do!
     </h2>
 
     <button id="speaker" onclick="toggleMusic()" aria-label="Play / Pause music">
