@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-ca">
+  <head>
+    <meta charset="UTF-8">
+    <title>Hannah's Lawn</title>
+    <!-- Created by Hannah Zheng -->
+    <style>
+      body {
+        width: 1440px;
+        height: 1207px;
+        background-image: url("favthemes.png");
+        background-repeat: no-repeat;
+        position: relative;
+        margin: 0px;
+        padding: 0px;
+      }
+
+      @font-face {
+        font-family: houseofterror;
+        src: url(houseofterror.ttf);
+      }
+
+      @font-face {
+        font-family: burbank;
+        src: url(burbank.ttf);
+      }
+
+      .title {
+        font-family: houseofterror, Helvetica;
+        color: #F7F8D5;
+        opacity: 90%;
+        white-space: nowrap;
+      }
+      
+      .title a {
+        color: inherit;
+        text-decoration: none;
+      }
+      
+      .title a:hover {
+        color: #bbbd94;
+        cursor: pointer;
+      }
+      
+      .hannahlawn {
+        position: absolute;
+        left: 483px;
+        top: -5px;
+        font-size: 90px;
+      }
+
+      .favplants {
+        position: absolute;
+        left: 195px;
+        top: 28px;
+        font-size: 30px;
+      }
+
+      .favthemes {
+        position: absolute;
+        left: 188px;
+        top: 111px;
+        font-size: 30px;
+      }
+
+      .strategies {
+        position: absolute;
+        left: 1099px;
+        top: 28px;
+        font-size: 30px;
+      }
+
+      .credentials {
+        position: absolute;
+        left: 1094px;
+        top: 111px;
+        font-size: 30px;
+      }
+
+      #clicklabel {
+        position: absolute;
+        font-family: houseofterror, Helvetica;
+        color: black;
+        opacity: 70%;
+        font-size: 2em;
+        white-space: nowrap;
+        left: 430px;
+        top: 270px;
+      }
+      
+      #stage {
+        background: transparent;
+        border: 0px;
+        padding: 0px;
+        width: 589px;
+        position: absolute;
+        left: 851px;
+        top: 182px;
+      }
+      
+      #musicplayer {
+        display: None;
+        position: absolute;
+        left: 195px;
+        top: 415px;
+        width: 441px;
+        background-image: url("mediaplayer.png");
+        background-repeat: no-repeat;
+      }
+      
+      #albumcover {
+        position: absolute;
+        left: 223px;
+        top: 437px;
+        width: 385px;
+      }
+      
+      #song {
+        font-family: burbank, Helvetica;
+        color: #F7F8D5;
+        font-size: 48px;
+        left: 0px;
+        text-align: center;
+      }
+      
+      #subtitle {
+        font-family: burbank, Helvetica;
+        color: #F7F8D5;
+        font-size: 24px;
+        left: 0px;
+        text-align: center;
+      }
+      
+    </style>
+  </head>
+  <body>
+    <h1 class="title hannahlawn">
+      <a href="index.html">Hannah's Lawn</a>
+    </h1>
+    <h2 class="title favplants">
+      <a href="favplants.html">Favourite Plants</a>
+    </h2>
+    <h2 class="title favthemes">
+      Favourite Themes
+    </h2>
+    <h2 class="title strategies">
+      Strategies
+    </h2>
+    <h2 class="title credentials">
+      <a href="credentials.html">Credentials</a>
+    </h2>
+    
+    <button id="stage" onclick="togglePlayer()">
+      <img src="stage.png" alt="Open or close music player">
+    </button>
+    
+    <div id="musicplayer">
+      <img id="albumcover" src="pvzalbum.png" alt="Album cover">
+
+      <h2 id="song">Crazy Dave</h2>
+      <p id="subtitle">PVZ</p>
+
+      <button onclick="previousSong()">
+        <img src="previousbutton.png" alt="Previous song">
+      </button>
+
+      <button onclick="toggleMusic()">
+        <img src="playbutton.png" alt="Play or pause">
+      </button>
+
+      <button onclick="nextSong()">
+        <img src="nextbutton.png" alt="Next song">
+      </button>
+    </div>
+    
+    <!--ChatGPT coded-->
+    <script>
+      function togglePlayer() {
+        let player = document.getElementById("musicPlayer");
+
+        if (player.style.display === "block") {
+          player.style.display = "none";
+        } else {
+          player.style.display = "block";
+        }
+      }
+    </script>
+  </body>
+</html>

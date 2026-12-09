@@ -87,34 +87,40 @@
         left: 430px;
         top: 270px;
       }
-
+      
+      /*repeat(4, 240px); with the help of w3schools and ChatGPT*/
       #plantGrid {
         display: grid;
-        grid-template-columns: 25% 25% 25% 25%;
+        grid-template-columns: repeat(4, 1fr);
         gap: 25px;
       }
       
       #plantGrid img {
-        width: 240px;
+        width: 100%;
         cursor: pointer;
       }
 
       #plantPanel {
         display: none;
+        height: 715px;
       }
       
       #plantsPage {
         position: absolute;
+        width: 1118px;
         left: 161px;
         top: 272px;
+        margin: auto;
       }
       
       #plantPhoto {
-        width: 200px;
+        width: 100%;
       }
 
       #plantsPage.selected #plantGrid {
-        grid-template-columns: 25% 25%;
+        grid-template-columns: repeat(2, 1fr);
+        height: 715px;
+        overflow-y: auto;
       }
 
       #plantsPage.selected #plantPanel {
@@ -123,7 +129,10 @@
 
       #plantsPage.selected {
         display: flex;
-        gap: 40px;
+        /* The next two lines were added by ChatGPT to align the plant seeds and space the content out nicely */
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 30px;
         left: 161px;
         top: 272px;
       }
@@ -143,37 +152,93 @@
       Strategies
     </h2>
     <h2 class="title credentials">
-      Credentials
+      <a href="credentials.html">Credentials</a>
     </h2>
 
     <div id="plantsPage">
 
       <div id="plantGrid">
-        <img src="bonkchoy_seed.webp" alt="PVZ Bonk Choy" onclick="showPlant('bonkchoy')">
-        <img src="bloomerang_seed.webp" alt="PVZ2 Primal Sunflower" onclick="showPlant('bloomerang')">
+        <img src="bonkchoy_seed.webp" alt="PVZ2 Bonk Choy" onclick="showPlant('bonkchoy')">
+        <img src="bloomerang_seed.webp" alt="PVZ2 Bloomerang" onclick="showPlant('bloomerang')">
+        <img src="primalsunflower_seed.webp" alt="PVZ2 Primal Sunflower" onclick="showPlant('primalsunflower')">
+        <img src="primalwallnut_seed.webp" alt="PVZ2 Primal Wallnut" onclick="showPlant('primalwallnut')">
+        <img src="primalpeashooter_seed.webp" alt="PVZ2 Primal Peashooter" onclick="showPlant('primalpeashooter')">
+        <img src="torchwood_seed.webp" alt="PVZ2 Torchwood" onclick="showPlant('torchwood')">
+        <img src="lightningreed_seed.webp" alt="PVZ2 Lightning Reed" onclick="showPlant('lightningreed')">
+        <img src="chardguard_seed.webp" alt="PVZ2 Chard Guard" onclick="showPlant('chardguard')">
+        <img src="stallia_seed.webp" alt="PVZ2 Stallia" onclick="showPlant('stallia')">
+        <img src="pokra_seed.webp" alt="PVZ2 Pokra" onclick="showPlant('pokra')">
+        <img src="shrinkingviolet_seed.png" alt="PVZ2 Shrinking Violet" onclick="showPlant('shrinkingviolet')">
+        <img src="marigold_seed.webp" alt="PVZ2 Marigold" onclick="showPlant('marigold')">
       </div>
-
+      
+      <!--This following div tag was written with the help of ChatGPT-->
       <div id="plantPanel">
         <img id="plantPhoto" src="" alt="Selected Plant">
-        <p id="plantDescription"></p>
       </div>
 
     </div>
 
     <script>
-      function showPlant (plant) {
+      let selectedPlant = "";
+
+      function showPlant(plant) {
+
+          if (selectedPlant === plant) {
+              document.getElementById("plantsPage").classList.remove("selected");
+              selectedPlant = "";
+              return;
+          }
+        
+        selectedPlant = plant;
         document.getElementById("plantsPage").classList.add("selected");
 
         if (plant === "bonkchoy") {
           document.getElementById("plantPhoto").src = "bonk_choy.webp";
-          document.getElementById("plantDescription").innerText =
-            "Bonk Choy punches zombies that get too close!";
         }
 
         if (plant === "bloomerang") {
           document.getElementById("plantPhoto").src = "bloomerang.webp";
-          document.getElementById("plantDescription").innerText =
-            "Sunflower produces sun to help you grow more plants!";
+        }
+        
+        if (plant === "primalsunflower") {
+          document.getElementById("plantPhoto").src = "primalsunflower.webp";
+        }
+        
+        if (plant === "primalwallnut") {
+          document.getElementById("plantPhoto").src = "primalwallnut.webp";
+        }
+        
+        if (plant === "primalpeashooter") {
+          document.getElementById("plantPhoto").src = "primalpeashooter.webp";
+        }
+        
+        if (plant === "torchwood") {
+          document.getElementById("plantPhoto").src = "torchwood2.webp";
+        }
+        
+        if (plant === "lightningreed") {
+          document.getElementById("plantPhoto").src = "lightningreed.webp";
+        }
+        
+        if (plant === "chardguard") {
+          document.getElementById("plantPhoto").src = "chardguard.webp";
+        }
+        
+        if (plant === "stallia") {
+          document.getElementById("plantPhoto").src = "stallia.webp";
+        }
+        
+        if (plant === "pokra") {
+          document.getElementById("plantPhoto").src = "descriptionframe.png";
+        }
+        
+        if (plant === "shrinkingviolet") {
+          document.getElementById("plantPhoto").src = "shrinkingviolet.webp";
+        }
+        
+        if (plant === "marigold") {
+          document.getElementById("plantPhoto").src = "marigold.webp";
         }
       }
     </script>
