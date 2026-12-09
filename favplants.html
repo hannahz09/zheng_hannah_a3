@@ -69,7 +69,7 @@
         top: 28px;
         font-size: 30px;
       }
-      
+
       .credentials {
         position: absolute;
         left: 1094px;
@@ -87,14 +87,14 @@
         left: 430px;
         top: 270px;
       }
-      
+
       /*repeat(4, 240px); with the help of w3schools and ChatGPT. Originally wrote 25% 25% 25% 25%, did not function the way I intended.*/
       #plantgrid {
         display: grid;
         grid-template-columns: repeat(4, 1fr);
         gap: 25px;
       }
-      
+
       #plantgrid img {
         width: 100%;
         cursor: pointer;
@@ -104,7 +104,7 @@
         display: none;
         height: 715px;
       }
-      
+
       #plantspage {
         position: absolute;
         width: 1118px;
@@ -112,11 +112,11 @@
         top: 272px;
         margin: auto;
       }
-      
+
       #plantphoto {
         width: 100%;
       }
-      
+
       /*The following 3 #plantspage ids were written using ChatGPT. They specifically help with the grid system of the plants where the interaction maneuvers the photos around to create 2 columns instead of 4.*/
       #plantspage.selected #plantgrid {
         grid-template-columns: repeat(2, 1fr);
@@ -136,7 +136,7 @@
         left: 161px;
         top: 272px;
       }
-      
+
       #info {
         position: absolute;
         top: 190px;
@@ -163,13 +163,13 @@
     <h2 class="title credentials">
       <a href="credentials.html">Credentials</a>
     </h2>
-    
+
     <h2 id="info">
       Click on a plant to learn more!
     </h2>
 
     <div id="plantspage">
-      
+
       <!--The skeleton for the <img> tags were provided by ChatGPT. The main reason was to understand why onclick was being used. This is linked to the Javascript where clicking a specific plant will bring up its respective description. However, aside from the main skeleton, the code was handwritten.-->
       <div id="plantgrid">
         <img src="bonkchoy_seed.webp" alt="PVZ2 Bonk Choy" onclick="showPlant('bonkchoy')">
@@ -185,26 +185,26 @@
         <img src="shrinkingviolet_seed.png" alt="PVZ2 Shrinking Violet" onclick="showPlant('shrinkingviolet')">
         <img src="marigold_seed.webp" alt="PVZ2 Marigold" onclick="showPlant('marigold')">
       </div>
-      
+
       <!--This following div tag was written using ChatGPT. This ties into the Javascript where the panel will show the correct description for the clicked plant.-->
       <div id="plantpanel">
         <img id="plantphoto" src="" alt="Selected Plant">
       </div>
 
     </div>
-    
+
     <!--This Javascript was fully written using ChatGPT. This is the code behind the interaction aspect of the plants' descriptions. The if(plant) statements were skeletons filled in by hand. Everything else was directly taking from ChatGPT.-->
     <script>
       let selectedPlant = "";
 
-      function showPlant(plant) {
+      function showPlant (plant) {
 
-          if (selectedPlant === plant) {
-              document.getElementById("plantspage").classList.remove("selected");
-              selectedPlant = "";
-              return;
-          }
-        
+        if (selectedPlant === plant) {
+          document.getElementById("plantspage").classList.remove("selected");
+          selectedPlant = "";
+          return;
+        }
+
         selectedPlant = plant;
         document.getElementById("plantspage").classList.add("selected");
 
@@ -215,43 +215,43 @@
         if (plant === "bloomerang") {
           document.getElementById("plantphoto").src = "bloomerang.png";
         }
-        
+
         if (plant === "primalsunflower") {
           document.getElementById("plantphoto").src = "primalsunflower.png";
         }
-        
+
         if (plant === "primalwallnut") {
           document.getElementById("plantphoto").src = "primalwallnut.png";
         }
-        
+
         if (plant === "primalpeashooter") {
           document.getElementById("plantphoto").src = "primalpeashooter.png";
         }
-        
+
         if (plant === "torchwood") {
           document.getElementById("plantphoto").src = "torchwood.png";
         }
-        
+
         if (plant === "lightningreed") {
           document.getElementById("plantphoto").src = "lightningreed.png";
         }
-        
+
         if (plant === "chardguard") {
           document.getElementById("plantphoto").src = "chardguard.png";
         }
-        
+
         if (plant === "stallia") {
           document.getElementById("plantphoto").src = "stallia.png";
         }
-        
+
         if (plant === "pokra") {
           document.getElementById("plantphoto").src = "pokra.png";
         }
-        
+
         if (plant === "shrinkingviolet") {
           document.getElementById("plantphoto").src = "shrinkingviolet.png";
         }
-        
+
         if (plant === "marigold") {
           document.getElementById("plantphoto").src = "marigold.png";
         }
