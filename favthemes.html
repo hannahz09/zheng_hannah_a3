@@ -22,7 +22,7 @@
 
       @font-face {
         font-family: burbank;
-        src: url(burbank.ttf);
+        src: url(burbank.otf);
       }
 
       .title {
@@ -99,36 +99,80 @@
       }
       
       #musicplayer {
-        display: None;
+        display: none;
         position: absolute;
         left: 195px;
         top: 415px;
         width: 441px;
+        height: 644px;
         background-image: url("mediaplayer.png");
         background-repeat: no-repeat;
       }
       
       #albumcover {
         position: absolute;
-        left: 223px;
-        top: 437px;
+        left: 28px;
+        top: 25px;
         width: 385px;
       }
       
       #song {
+        position: absolute;
+        width: 100%;
+        left: 0px;
+        top: 425px;
+        text-align: center;
         font-family: burbank, Helvetica;
         color: #F7F8D5;
         font-size: 48px;
-        left: 0px;
-        text-align: center;
+        margin: 0px;
       }
       
       #subtitle {
+        position: absolute;
+        left: 0px;
+        width: 100%;
+        top: 463px;
+        text-align: center;
         font-family: burbank, Helvetica;
         color: #F7F8D5;
         font-size: 24px;
-        left: 0px;
-        text-align: center;
+      }
+      
+      #previousbutton {
+        position: absolute;
+        background: transparent;
+        left: 109px;
+        top: 553px;
+        border: none;
+        cursor: pointer;
+      }
+      
+      #playbutton {
+        position: absolute;
+        background: transparent;
+        left: 193px;
+        top: 546px;
+        border: none;
+        cursor: pointer;
+      }
+      
+      #pausebutton {
+        position: absolute;
+        background: transparent;
+        left: 193px;
+        top: 546px;
+        border: none;
+        cursor: pointer;
+      }
+      
+      #nextbutton {
+        position: absolute;
+        background: transparent;
+        left: 290px;
+        top: 553px;
+        border: none;
+        cursor: pointer;
       }
       
     </style>
@@ -155,33 +199,48 @@
     </button>
     
     <div id="musicplayer">
-      <img id="albumcover" src="pvzalbum.png" alt="Album cover">
 
       <h2 id="song">Crazy Dave</h2>
       <p id="subtitle">PVZ</p>
 
-      <button onclick="previousSong()">
+      <button id="previousbutton" onclick="previousSong()">
         <img src="previousbutton.png" alt="Previous song">
       </button>
 
-      <button onclick="toggleMusic()">
-        <img src="playbutton.png" alt="Play or pause">
+      <button id="playbutton" onclick="toggleMusic()">
+        <img id="playIcon" src="playbutton.png" alt="Play or pause">
       </button>
 
-      <button onclick="nextSong()">
+      <button id="nextbutton" onclick="nextSong()">
         <img src="nextbutton.png" alt="Next song">
       </button>
+      
+      <img id="albumcover" src="pvzalbum.png" alt="Album cover">
     </div>
+    
+    <audio id="music" src="crazydave.mp3"></audio>
     
     <!--ChatGPT coded-->
     <script>
+      const music = document.getElementById("music");
+
       function togglePlayer() {
-        let player = document.getElementById("musicPlayer");
+        let player = document.getElementById("musicplayer");
 
         if (player.style.display === "block") {
           player.style.display = "none";
         } else {
           player.style.display = "block";
+        }
+      }
+
+      function toggleMusic() {
+        if (music.paused) {
+          music.play();
+          document.getElementById("playIcon").src = "pausebutton.png"
+        } else {
+          music.pause();
+          document.getElementById("playIcon").src = "playbutton.png";
         }
       }
     </script>
